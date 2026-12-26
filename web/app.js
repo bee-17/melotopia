@@ -326,6 +326,7 @@ async function setLanguage(lang) {
   LANG = lang;
   S.library = await pywebview.api.set_language(lang);
   translatePage();
+  $("toast").classList.remove("on");  // un aviso abierto quedaría en el idioma anterior
   $("lang").textContent = lang === "en" ? "Español" : "English";
   $("lang").lang = lang === "en" ? "es" : "en";
   if (S.song) { S.song.title = S.library.find(s => s.path === S.path)?.title || S.song.title; $("title").textContent = S.song.title; }
