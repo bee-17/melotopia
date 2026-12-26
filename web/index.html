@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- Melotopia. © 2026 bee-17. Todos los derechos reservados. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="bee-17">
+<title>Melotopia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <h1><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20 10 6l10 7h8l10-7 2 14v10a16 13 0 0 1-32 0z" fill="#fffaf0"/><circle cx="17" cy="26" r="2.4"/><circle cx="31" cy="26" r="2.4"/><path d="M20 32q2 3 4 0 2 3 4 0" fill="none" stroke="#4b3a63" stroke-width="2" stroke-linecap="round"/></svg>Melotopia</h1>
+  <h2>Tus canciones</h2>
+  <ul id="library"></ul>
+  <button id="add" class="wide">Agregar MIDI</button>
+  <p class="sign">© 2026 bee-17</p>
+</aside>
+<main>
+  <header>
+    <div><h2 id="title">Elige una canción</h2><p id="summary" aria-live="polite">Te mostraré cómo suena en cada instrumento.</p></div>
+    <div class="tools"><div class="seg" id="mode" role="group" aria-label="Qué escuchar"></div><button id="share" disabled>Crear tarjeta</button><button id="toGame" disabled>Tocar en el juego</button></div>
+  </header>
+  <section id="band" hidden>
+    <div id="members" role="group" aria-label="Músicos de la banda"></div>
+    <div class="bandTools"><button id="giveLead">Darle la melodía</button><button id="removeMember">Quitar</button><button id="saveBand">Guardar partes</button></div>
+  </section>
+  <div id="instruments" role="group" aria-label="Instrumento"></div>
+  <section id="stage"><div id="keys"></div><div class="seg" id="layouts" role="group" aria-label="Distribución de teclas"></div></section>
+  <section id="player">
+    <button id="play" aria-label="Reproducir" disabled></button>
+    <div id="track"><canvas id="roll" role="slider" tabindex="0" aria-label="Posición en la canción" aria-valuemin="0"></canvas>
+      <div class="legend"><span class="lead" id="leadLabel">Melodía</span><span class="back" id="backLabel">Fondo</span><output id="time">0:00</output></div></div>
+    <label>Velocidad <output id="speedOut">1×</output><input id="speed" type="range" min="0.5" max="1.5" step="0.05" value="1"></label>
+  </section>
+  <section id="arrange" hidden>
+    <div><h3>Quién toca qué</h3><div id="parts"></div></div>
+    <div><h3>Ajustes</h3>
+      <div class="row"><span>Notas de fondo</span><div class="seg" id="density" role="group" aria-label="Notas de fondo"></div></div>
+      <div class="row"><span>Tono</span><div class="step"><button id="down" aria-label="Bajar un semitono">−</button><output id="shift"></output><button id="up" aria-label="Subir un semitono">+</button><button id="auto">Automático</button></div></div>
+    </div>
+  </section>
+  <section id="mini" hidden>
+    <div class="top"><strong id="miniTitle"></strong><button id="toFull">Ampliar</button></div>
+    <div class="bar"><i id="miniBar"></i></div>
+    <p id="miniStatus" role="status"></p>
+    <div class="controls"><button id="prev" aria-label="Canción anterior">‹</button><button id="miniPlay"></button><button id="rewind">Reiniciar</button><button id="nextSong" aria-label="Canción siguiente">›</button></div>
+    <div class="controls" id="nudge" hidden><button id="sooner">Antes</button><output id="offset">0 ms</output><button id="later">Después</button></div>
+    <p class="sign">Melotopia, de bee-17</p>
+  </section>
+  <div id="toast" role="status"></div>
+</main>
+<script src="player.js"></script>
+<script src="card.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
