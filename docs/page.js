@@ -1,6 +1,10 @@
 // Melotopia. © 2026 bee-17. Todos los derechos reservados.
 const $ = id => document.getElementById(id);
-const NAMES = ["Do", "", "Re", "", "Mi", "Fa", "", "Sol", "", "La", "", "Si"];
+const EN = document.documentElement.lang === "en";
+const NAMES = EN ? ["C", "", "D", "", "E", "F", "", "G", "", "A", "", "B"] : ["Do", "", "Re", "", "Mi", "Fa", "", "Sol", "", "La", "", "Si"];
+const TEXT = EN
+  ? { raw: "All notes at once", good: "With Melotopia", rhythm: "The cajon keeps the beat.", rawHint: "This is how it sounds when every note is forced onto the same keys.", goodHint: "The melody comes first. Press the keys to play along.", play: "Play", pause: "Pause" }
+  : { raw: "Todo junto", good: "Con Melotopia", rhythm: "El cajón lleva el ritmo.", rawHint: "Así suena si todas las notas se meten en las mismas teclas.", goodHint: "La melodía va primero. Pulsa las teclas para tocar tú.", play: "Tocar", pause: "Pausar" };
 const player = new Player();
 let song = DEMO.songs[0], instrument = DEMO.instruments.find(i => i.id === (innerWidth < 560 ? "violin" : "piano")), version = "good", nodes = new Map();
 
@@ -13,11 +17,10 @@ function group(box, items, current, choose) {
 }
 function draw() {
   const rhythm = instrument.layout === "pads8", shown = rhythm ? "good" : version;
-  group($("songs"), DEMO.songs.map(s => ({ value: s, label: s.title })), song, s => { song = s; player.pause(); player.position = 0; draw(); player.play(); state(); });
-  group($("instruments"), DEMO.instruments.map(i => ({ value: i, label: i.name })), instrument, i => { instrument = i; draw(); });
-  group($("compare"), [{ value: "raw", label: "Todo junto", disabled: rhythm }, { value: "good", label: "Con Melotopia" }], shown, v => { version = v; draw(); });
-  $("hint").textContent = rhythm ? "El cajón lleva el ritmo." : shown === "raw"
-    ? "Así suena si todas las notas se meten en las mismas teclas." : "La melodía va primero. Pulsa las teclas para tocar tú.";
+  group($("songs"), DEMO.songs.map(s => ({ value: s, label: EN ? s.title_en : s.title })), song, s => { song = s; player.pause(); player.position = 0; draw(); player.play(); state(); });
+  group($("instruments"), DEMO.instruments.map(i => ({ value: i, label: EN ? i.name_en : i.name })), instrument, i => { instrument = i; draw(); });
+  group($("compare"), [{ value: "raw", label: TEXT.raw, disabled: rhythm }, { value: "good", label: TEXT.good }], shown, v => { version = v; draw(); });
+  $("hint").textContent = rhythm ? TEXT.rhythm : shown === "raw" ? TEXT.rawHint : TEXT.goodHint;
   const rows = DEMO.layouts[instrument.layout];
   $("keys").className = instrument.timbre;
   $("keys").style.setProperty("--n", instrument.layout === "piano37" ? 12 : Math.max(...rows.map(r => r.length)));
@@ -41,7 +44,7 @@ function draw() {
     player.events = song[shown][instrument.layout].map(([t, d, key, pitch, lead]) => ({ t, d, key, pitch, role: lead ? "melodia" : "fondo", level: shown === "raw" ? .13 : undefined }));
   });
 }
-const state = () => { $("play").textContent = player.playing ? "Pausar" : "Tocar"; };
+const state = () => { $("play").textContent = player.playing ? TEXT.pause : TEXT.play; };
 $("play").onclick = () => { player.playing ? player.pause() : player.play(); state(); };
 player.onend = state;
 
@@ -56,3 +59,4 @@ function frame() {
   requestAnimationFrame(frame);
 }
 draw(); frame();
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) $("clip").pause();

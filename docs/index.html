@@ -10,13 +10,17 @@
 <meta property="og:title" content="Melotopia">
 <meta property="og:description" content="Adapta canciones MIDI a los instrumentos de Heartopia sin perder la melodía.">
 <meta property="og:image" content="https://bee-17.github.io/melotopia/arreglo.png">
+<link rel="canonical" href="https://bee-17.github.io/melotopia/">
+<link rel="alternate" hreflang="es" href="https://bee-17.github.io/melotopia/">
+<link rel="alternate" hreflang="en" href="https://bee-17.github.io/melotopia/en/">
+<link rel="alternate" hreflang="x-default" href="https://bee-17.github.io/melotopia/en/">
 <link rel="icon" href="icon.ico">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <header class="top">
   <a class="logo" href="#inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20 10 6l10 7h8l10-7 2 14v10a16 13 0 0 1-32 0z" fill="#fffaf0"/><circle cx="17" cy="26" r="2.4"/><circle cx="31" cy="26" r="2.4"/><path d="M20 32q2 3 4 0 2 3 4 0" fill="none" stroke="#4b3a63" stroke-width="2" stroke-linecap="round"/></svg>Melotopia</a>
-  <nav><a href="#funciones">Qué hace</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
+  <nav><a href="#funciones">Qué hace</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a><a href="en/" lang="en" hreflang="en">English</a></nav>
 </header>
 
 <main id="inicio">
@@ -41,6 +45,11 @@
       <div class="switch" id="compare" role="group" aria-label="Comparar"></div>
     </div>
     <p id="hint" aria-live="polite"></p>
+  </section>
+
+  <section class="ingame">
+    <div><h2>Así se ve en Heartopia</h2><p>Melotopia presiona las teclas por ti, con la melodía al frente. Este clip no tiene sonido; para escucharla, usa la demo de arriba.</p></div>
+    <video id="clip" src="en-el-juego.mp4" poster="en-el-juego.jpg" width="1120" height="608" autoplay muted loop playsinline controls preload="metadata" aria-label="Un personaje de Heartopia toca el piano mientras se iluminan las teclas"></video>
   </section>
 
   <section id="funciones" class="features">
@@ -76,6 +85,7 @@
       <details><summary>Presiono F8 y no toca, ¿qué hago?</summary><p>Abre el instrumento en Heartopia, haz clic en la ventana del juego y presiona F8 otra vez. Revisa que en Melotopia esté elegido el mismo instrumento. La app solo toca cuando el juego está al frente.</p></details>
       <details><summary>¿Qué es un archivo MIDI?</summary><p>Es una canción guardada como notas, no como sonido. Termina en .mid o .midi. Por eso Melotopia puede repartir las notas entre las teclas; un MP3 no sirve.</p></details>
       <details><summary>¿Funciona en celular o Mac?</summary><p>No, la app es solo para Windows 10 y 11. La demo de esta página sí funciona en cualquier navegador.</p></details>
+      <details><summary>¿Está en inglés?</summary><p>Sí. La primera vez usa el idioma de tu Windows, y puedes cambiarlo con el botón <strong>English</strong> de la app.</p></details>
       <details><summary>¿Cómo la quito?</summary><p>Cierra Melotopia y borra el archivo que descargaste. Para borrar también tu lista de canciones, elimina la carpeta Melotopia que está en %APPDATA%.</p></details>
     </div>
   </section>

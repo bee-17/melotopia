@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Melotopia. © 2026 bee-17. Todos los derechos reservados. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melotopia: Heartopia MIDI player that keeps the melody</title>
+<meta name="description" content="Free Windows app that arranges MIDI songs for Heartopia instruments without losing the melody.">
+<meta name="author" content="bee-17">
+<meta property="og:title" content="Melotopia">
+<meta property="og:description" content="Arrange MIDI songs for Heartopia instruments without losing the melody.">
+<meta property="og:image" content="https://bee-17.github.io/melotopia/en/arreglo.png">
+<link rel="canonical" href="https://bee-17.github.io/melotopia/en/">
+<link rel="alternate" hreflang="es" href="https://bee-17.github.io/melotopia/">
+<link rel="alternate" hreflang="en" href="https://bee-17.github.io/melotopia/en/">
+<link rel="alternate" hreflang="x-default" href="https://bee-17.github.io/melotopia/en/">
+<link rel="icon" href="../icon.ico">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20 10 6l10 7h8l10-7 2 14v10a16 13 0 0 1-32 0z" fill="#fffaf0"/><circle cx="17" cy="26" r="2.4"/><circle cx="31" cy="26" r="2.4"/><path d="M20 32q2 3 4 0 2 3 4 0" fill="none" stroke="#4b3a63" stroke-width="2" stroke-linecap="round"/></svg>Melotopia</a>
+  <nav><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="../" lang="es" hreflang="es">Español</a></nav>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <h1>Play your songs in Heartopia without losing the melody</h1>
+    <div>
+      <p>Melotopia fits any MIDI file to the keys of each instrument, from the piano to the conch.</p>
+      <a class="download" href="https://github.com/bee-17/melotopia/releases/latest/download/Melotopia.exe">Download for Windows</a>
+      <small>Free, 11 MB. Windows 10 or 11.</small>
+    </div>
+  </section>
+
+  <section class="demo" aria-label="Demo">
+    <div class="picks">
+      <div id="songs" class="chips" role="group" aria-label="Song"></div>
+      <div id="instruments" class="chips small" role="group" aria-label="Instrument"></div>
+    </div>
+    <div id="keys"></div>
+    <div class="controls">
+      <button id="play">Play</button>
+      <div class="bar" aria-hidden="true"><i id="progress"></i></div>
+      <div class="switch" id="compare" role="group" aria-label="Compare"></div>
+    </div>
+    <p id="hint" aria-live="polite"></p>
+  </section>
+
+  <section class="ingame">
+    <div><h2>Here it is in Heartopia</h2><p>Melotopia presses the keys for you, with the melody up front. This clip has no sound; use the demo above to listen.</p></div>
+    <video id="clip" src="../en-el-juego.mp4" poster="../en-el-juego.jpg" width="1120" height="608" autoplay muted loop playsinline controls preload="metadata" aria-label="A Heartopia character plays the piano while the keys light up"></video>
+  </section>
+
+  <section id="features" class="features">
+    <h2>What you can do</h2>
+    <article class="wide"><div><h3>Start a band</h3><p>Split a song among 2 to 6 players. Everyone gets their own part in the same key and starts together using the PC clock.</p></div><img src="banda.png" alt="Band mode with violin, piano and cajon" loading="lazy" width="1532" height="1028"></article>
+    <article><img src="miniatura.png" alt="Melotopia mini window with the Play button" loading="lazy"><h3>Keep it handy while you play</h3><p>It shrinks and stays on top of the game. F8 plays or pauses.</p></article>
+    <article><img src="tarjeta.png" alt="Joy to the World card made with Melotopia" loading="lazy"><h3>Share your arrangement</h3><p>Save a picture of your song.</p></article>
+  </section>
+
+  <section id="install" class="install">
+    <h2>Installing is opening one file</h2>
+    <ol>
+      <li><h3>Download</h3><p>Press the yellow button. If your browser shows a warning, see the guide below.</p></li>
+      <li><h3>Open</h3><p>Double-click Melotopia. If you see “Windows protected your PC”, press <strong>More info</strong>, then <strong>Run anyway</strong>.</p></li>
+      <li><h3>Choose a song</h3><p>Start with a carol, or press <strong>Add MIDI</strong> to use your own.</p></li>
+      <li><h3>Play</h3><p>Pick your instrument, press <strong>Play in game</strong>, go back to Heartopia and press <strong>F8</strong>.</p></li>
+    </ol>
+    <div class="browsers">
+      <h3>If your browser stops the download</h3>
+      <dl>
+        <div><dt>Chrome</dt><dd>Open your downloads with <strong>Ctrl + J</strong>, find Melotopia.exe and choose <strong>Keep</strong> or <strong>Download anyway</strong>. It may be inside the three-dot menu.</dd></div>
+        <div><dt>Edge</dt><dd>Open your downloads with <strong>Ctrl + J</strong>, press the three dots next to Melotopia.exe and choose <strong>Keep</strong>. If it asks again, press <strong>Show more</strong>, then <strong>Keep anyway</strong>.</dd></div>
+      </dl>
+    </div>
+    <a class="download" href="https://github.com/bee-17/melotopia/releases/latest/download/Melotopia.exe">Download for Windows</a>
+  </section>
+
+  <section id="faq" class="questions">
+    <h2>Frequently asked questions</h2>
+    <div>
+      <details><summary>Why do I see warnings when downloading and opening it?</summary><p>The app is new and has no paid digital signature, so Windows doesn't recognize it yet. Only download it from this page.</p></details>
+      <details><summary>Can I get banned for using it?</summary><p>It's possible. Automating keys may break Heartopia's rules and cost you your account. Listening to and arranging songs in the app doesn't interact with the game.</p></details>
+      <details><summary>I press F8 and nothing plays. What do I do?</summary><p>Open the instrument in Heartopia, click the game window and press F8 again. Check that the same instrument is selected in Melotopia. The app only plays while the game is in front.</p></details>
+      <details><summary>What is a MIDI file?</summary><p>It's a song saved as notes instead of sound. It ends in .mid or .midi. That's how Melotopia can place the notes on the keys; an MP3 won't work.</p></details>
+      <details><summary>Does it work on phones or Mac?</summary><p>No, the app is only for Windows 10 and 11. The demo on this page works in any modern browser.</p></details>
+      <details><summary>Is the app in English?</summary><p>Yes. The first time, it uses Spanish if your Windows is in Spanish and English otherwise. You can switch with the button in the app.</p></details>
+      <details><summary>How do I remove it?</summary><p>Close Melotopia and delete the file you downloaded. To delete your song list too, remove the Melotopia folder in %APPDATA%.</p></details>
+    </div>
+  </section>
+</main>
+<footer><p>Melotopia, by bee-17. © 2026, all rights reserved.</p><p>Fan project, not affiliated with the creators of Heartopia.</p></footer>
+<script src="../player.js"></script>
+<script src="../demo.js"></script>
+<script src="../page.js"></script>
+</body>
+</html>

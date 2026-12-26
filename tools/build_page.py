@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT))
 
+from melotopia.api import TITLES_EN  # noqa: E402
 from melotopia.arranger import _clean, arrange, suggest_roles  # noqa: E402
 from melotopia.instruments_loader import layout_keys, load_instruments  # noqa: E402
 from melotopia.song import load_song  # noqa: E402
@@ -41,12 +42,12 @@ def main():
         song = load_song(file)
         roles = suggest_roles(song)
         songs.append({
-            "title": song.title, "length": round(song.length, 2),
+            "title": song.title, "title_en": TITLES_EN.get(song.title, song.title), "length": round(song.length, 2),
             "good": {k: compact(arrange(song, roles, lay, 2 if k == "piano37" else 0)["events"])
                      for k, lay in layouts.items()},
             "raw": {k: compact(without_arrangement(song, lay)) for k, lay in layouts.items() if layout_keys(lay)}})
     data = {"songs": songs, "layouts": {k: v["rows"] for k, v in layouts.items()},
-            "instruments": [{k: i[k] for k in ("id", "name", "timbre", "color", "ink")} | {"layout": i["layouts"][0]["id"]}
+            "instruments": [{k: i[k] for k in ("id", "name", "name_en", "timbre", "color", "ink")} | {"layout": i["layouts"][0]["id"]}
                             for i in instruments]}
     docs = ROOT / "docs"
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

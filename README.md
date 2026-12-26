@@ -1,6 +1,6 @@
 # Melotopia 🎵🐱
 
-**Creado por bee-17** · [Página y descarga](https://bee-17.github.io/melotopia)
+**Creado por bee-17** · [Página y descarga](https://bee-17.github.io/melotopia) · [English page](https://bee-17.github.io/melotopia/en/)
 
 App de escritorio que adapta canciones MIDI a los instrumentos de Heartopia, que tienen entre 8 y 37 teclas, **sin perder la melodía**.
 
@@ -18,6 +18,7 @@ Un MIDI puede traer una orquesta entera. Si se toca todo junto en 15 teclas, el 
 - **Modo banda:** reparte la canción entre 2 y 6 músicos, todos en el mismo tono.
 - **Miniatura** siempre visible para tocar en el juego, con F8 (tocar o pausar) y F9 (reiniciar).
 - **Tarjeta** en PNG para compartir el arreglo.
+- **Español e inglés**, con un botón para cambiar.
 
 | Modo banda | Tarjeta |
 |---|---|
