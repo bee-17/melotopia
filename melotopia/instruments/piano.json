@@ -1,6 +1,7 @@
 {
   "id": "piano",
   "name": "Piano",
+  "name_en": "Piano",
   "order": 0,
   "layouts": [
     "piano37",

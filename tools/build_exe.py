@@ -1,17 +1,19 @@
 # Melotopia. © 2026 bee-17. Todos los derechos reservados.
 """Crea dist/Melotopia.exe con PyInstaller."""
+import sys
 import tempfile
 from pathlib import Path
 
 import PyInstaller.__main__
 
 ROOT = Path(__file__).parents[1]
-VERSION = (1, 0, 0, 0)
+TARGET = sys.argv[1] if len(sys.argv) > 1 else ROOT / 'dist'
+VERSION = (1, 1, 0, 0)
 INFO = f"""VSVersionInfo(ffi=FixedFileInfo(filevers={VERSION}, prodvers={VERSION}), kids=[
 StringFileInfo([StringTable('0C0A04B0', [StringStruct('CompanyName', 'bee-17'),
 StringStruct('FileDescription', 'Melotopia'), StringStruct('ProductName', 'Melotopia'),
 StringStruct('LegalCopyright', '© 2026 bee-17. Todos los derechos reservados.'),
-StringStruct('ProductVersion', '1.0.0'), StringStruct('FileVersion', '1.0.0')])]),
+StringStruct('ProductVersion', '1.1.0'), StringStruct('FileVersion', '1.1.0')])]),
 VarFileInfo([VarStruct('Translation', [0x0C0A, 0x04B0])])])"""
 
 with tempfile.TemporaryDirectory() as work:
@@ -22,5 +24,5 @@ with tempfile.TemporaryDirectory() as work:
     PyInstaller.__main__.run([
         str(ROOT / "app.py"), "--name=Melotopia", "--onefile", "--windowed", "--noconfirm", "--noupx",
         "--log-level=WARN", f"--icon={ROOT / 'web' / 'icon.ico'}", f"--version-file={version}",
-        f"--distpath={ROOT / 'dist'}", f"--workpath={work}", f"--specpath={work}",
+        f"--distpath={TARGET}", f"--workpath={work}", f"--specpath={work}",
         *[f"--add-data={source};{target}" for source, target in data]])

@@ -1,6 +1,6 @@
 // Melotopia. © 2026 bee-17. Todos los derechos reservados.
 const $ = id => document.getElementById(id);
-const NOTES = ["Do", "", "Re", "", "Mi", "Fa", "", "Sol", "", "La", "", "Si"];
+const NOTES = { es: ["Do", "", "Re", "", "Mi", "Fa", "", "Sol", "", "La", "", "Si"], en: ["C", "", "D", "", "E", "F", "", "G", "", "A", "", "B"] };
 const player = new Player();
 const S = { library: [], instruments: [], path: null, song: null, instrument: null, layout: null, density: 0, shift: null, mode: "arreglo", result: null, band: [], me: 0, leader: 0, ratings: {} };
 let request = 0;
@@ -26,11 +26,11 @@ const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(
 function drawLibrary() {
   $("library").replaceChildren(...S.library.map(song => {
     const open = el("button", { className: "open", textContent: song.title, disabled: song.missing, onclick: () => openSong(song.path) });
-    if (song.missing) open.title = "No encuentro este archivo; quizá lo moviste.";
-    const del = el("button", { className: "del", textContent: "×", title: "Quitar de la lista", onclick: async () => {
+    if (song.missing) open.title = t("No encuentro este archivo; quizá lo moviste.");
+    const del = el("button", { className: "del", textContent: "×", title: t("Quitar de la lista"), onclick: async () => {
       S.library = await pywebview.api.remove(song.path); drawLibrary();
     } });
-    del.setAttribute("aria-label", `Quitar ${song.title} de la lista`);
+    del.setAttribute("aria-label", t("Quitar {song} de la lista", { song: song.title }));
     return el("li", { className: song.path === S.path ? "on" : "" }, open, del);
   }));
 }
@@ -38,22 +38,22 @@ function drawLibrary() {
 function drawInstrument() {
   $("instruments").replaceChildren(...S.instruments.map(i => {
     const dot = el("i"); dot.style.background = i.color;
-    const b = el("button", { onclick: () => chooseInstrument(i) }, dot, i.name);
+    const b = el("button", { onclick: () => chooseInstrument(i) }, dot, nameOf(i));
     const score = S.ratings[i.id];
     if (S.song) {
       const best = score != null && i.timbre !== "cajon" && score === bestScore() && tonalScores().filter(x => x === score).length < 4;
-      b.append(el("small", { className: best ? "best" : "", textContent: score == null ? "no" : i.timbre === "cajon" ? "ritmo" : `${score}%` }));
-      b.title = score == null ? "Esta canción no trae notas para este instrumento" : best ? "Donde más se parece a la original" : "Parecido con la melodía original";
+      b.append(el("small", { className: best ? "best" : "", textContent: score == null ? t("no") : i.timbre === "cajon" ? t("ritmo") : `${score}%` }));
+      b.title = score == null ? t("Esta canción no trae notas para este instrumento") : best ? t("Donde más se parece a la original") : t("Parecido con la melodía original");
     }
     b.setAttribute("aria-pressed", i === S.instrument);
     return b;
   }));
   const { layouts, color, ink, timbre } = S.instrument;
-  if (layouts.length > 1) segment($("layouts"), layouts.map(l => [l, l.name]), S.layout, l => { S.layout = l; keepMember(); drawInstrument(); update(); });
+  if (layouts.length > 1) segment($("layouts"), layouts.map(l => [l, nameOf(l)]), S.layout, l => { S.layout = l; keepMember(); drawInstrument(); update(); });
   else $("layouts").replaceChildren();
   $("keys").className = timbre;
   $("keys").replaceChildren(...S.layout.rows.map(row => el("div", { className: "krow" }, ...row.map(([key, pitch]) => {
-    const name = pitch == null ? "" : NOTES[pitch % 12];
+    const name = pitch == null ? "" : NOTES[LANG][pitch % 12];
     const b = el("button", { className: "key" + (pitch != null && !name ? " sharp" : "") }, key);
     if (name) b.append(el("small", { textContent: name }));
     b.style.setProperty("--c", color); b.style.setProperty("--k", ink);
@@ -76,7 +76,7 @@ function chooseInstrument(i) {
 
 async function openSong(path) {
   const song = await pywebview.api.open_song(path);
-  if (song.error) return toast(`No pude abrir la canción: ${song.error}`);
+  if (song.error) return toast(t("No pude abrir la canción: {error}", { error: t(song.error) }));
   player.pause(); player.position = 0;
   Object.assign(S, { path, song, shift: null });
   $("title").textContent = song.title;
@@ -114,49 +114,49 @@ function useEvents() {
 }
 
 function drawModes() {
-  segment($("mode"), [["original", "Original"], ["arreglo", "Mi arreglo"], ["banda", "Banda"]], S.mode, m => {
+  segment($("mode"), [["original", t("Original")], ["arreglo", t("Mi arreglo")], ["banda", t("Banda")]], S.mode, m => {
     const refresh = (m === "banda") !== !!S.result?.all;
     S.mode = m;
     if (m === "banda") selectMember(S.me); else { drawBand(); drawModes(); if (S.result) refresh && m === "arreglo" ? update() : useEvents(); }
   });
-  $("leadLabel").textContent = S.mode === "banda" ? "Tu parte" : "Melodía";
-  $("backLabel").textContent = S.mode === "banda" ? "La banda" : "Fondo";
+  $("leadLabel").textContent = S.mode === "banda" ? t("Tu parte") : t("Melodía");
+  $("backLabel").textContent = S.mode === "banda" ? t("La banda") : t("Fondo");
 }
 
 function drawParts() {
   $("parts").replaceChildren(...S.song.parts.map(p => {
-    const label = el("span", {}, p.name, el("small", { textContent: p.drum ? `${p.count} golpes, para el cajón` : `${p.count} notas` }));
+    const label = el("span", {}, partName(p.name), el("small", { textContent: p.drum ? t("{n} golpes, para el cajón", { n: p.count }) : t("{n} notas", { n: p.count }) }));
     const row = el("div", { className: "row" }, label);
     if (!p.drum) {
       const seg = el("div", { className: "seg" });
-      seg.setAttribute("role", "group"); seg.setAttribute("aria-label", p.name);
-      segment(seg, [["melodia", "Melodía"], ["fondo", "Fondo"], ["silencio", "Silencio"]], p.role, r => { p.role = r; update(); });
+      seg.setAttribute("role", "group"); seg.setAttribute("aria-label", partName(p.name));
+      segment(seg, [["melodia", t("Melodía")], ["fondo", t("Fondo")], ["silencio", t("Silencio")]], p.role, r => { p.role = r; update(); });
       row.append(seg);
     }
     return row;
   }));
-  segment($("density"), [[0, "Ninguna"], [1, "Pocas"], [2, "Más"]], S.density, d => { S.density = d; update(); });
+  segment($("density"), [[0, t("Ninguna")], [1, t("Pocas")], [2, t("Más")]], S.density, d => { S.density = d; update(); });
 }
 
 function drawSummary() {
   const r = S.result, drums = S.instrument.timbre === "cajon";
-  $("shift").textContent = r.shift ? `${r.shift > 0 ? "+" : "−"}${Math.abs(r.shift)} semitonos` : "Original";
+  $("shift").textContent = r.shift ? t("{n} semitonos", { n: `${r.shift > 0 ? "+" : "−"}${Math.abs(r.shift)}` }) : t("Original");
   $("auto").disabled = S.shift === null;
   document.querySelector("#arrange > div:last-child").hidden = drums || !!r.all;
   let text;
   if (r.all) {
     const n = r.events.length;
-    $("summary").textContent = !n ? "No queda una parte para este músico. Prueba con menos músicos."
-      : S.me === S.leader ? `Llevas la melodía: se conserva el ${r.kept}%.` : `Acompañas con ${n} notas.`;
+    $("summary").textContent = !n ? t("No queda una parte para este músico. Prueba con menos músicos.")
+      : S.me === S.leader ? t("Llevas la melodía: se conserva el {n}%.", { n: r.kept }) : t("Acompañas con {n} notas.", { n });
     return;
   }
-  if (drums) text = r.events.length ? `${r.events.length} golpes de percusión en el cajón.` : "Esta canción no trae percusión para el cajón.";
-  else if (r.kept === null) text = "Marca al menos una parte como melodía.";
+  if (drums) text = r.events.length ? t("{n} golpes de percusión en el cajón.", { n: r.events.length }) : t("Esta canción no trae percusión para el cajón.");
+  else if (r.kept === null) text = t("Marca al menos una parte como melodía.");
   else {
     text = `${difficulty()}. `;
-    text += r.kept === 100 ? "La melodía entra completa" : `Se conserva el ${r.kept}% de la melodía`;
-    text += r.exact === r.kept ? "." : `; ${r.kept - r.exact}% cambia de octava.`;
-    if (r.kept < 85) text += " En el piano puede sonar mejor.";
+    text += r.kept === 100 ? t("La melodía entra completa") : t("Se conserva el {n}% de la melodía", { n: r.kept });
+    text += r.exact === r.kept ? "." : t("; {n}% cambia de octava.", { n: r.kept - r.exact });
+    if (r.kept < 85) text += t(" En el piano puede sonar mejor.");
   }
   $("summary").textContent = text;
 }
@@ -182,7 +182,7 @@ function drawRoll() {
 
 function drawPlay() {
   $("play").classList.toggle("on", player.playing);
-  $("play").setAttribute("aria-label", player.playing ? "Pausar" : "Reproducir");
+  $("play").setAttribute("aria-label", player.playing ? t("Pausar") : t("Reproducir"));
 }
 function toggle() { if (!S.result) return; player.playing ? player.pause() : player.play(); drawPlay(); }
 function seek(t) { player.change(() => { player.position = Math.max(0, Math.min(t, player.length)); }); }
@@ -218,7 +218,7 @@ $("auto").onclick = () => { S.shift = null; update(); };
 $("add").onclick = async () => {
   const before = S.library.length, r = await pywebview.api.add_files();
   S.library = r.library; drawLibrary();
-  if (r.errors.length) toast(`No pude leer: ${r.errors.join(", ")}`);
+  if (r.errors.length) toast(t("No pude leer: {files}", { files: r.errors.join(", ") }));
   else if (S.library.length > before) openSong(S.library.at(-1).path);
 };
 addEventListener("keydown", e => { if (!mini && e.code === "Space" && !e.target.closest("button,input")) { e.preventDefault(); toggle(); } });
@@ -229,7 +229,7 @@ const tonalScores = () => S.instruments.filter(i => i.timbre !== "cajon").map(i 
 const bestScore = () => Math.max(...tonalScores());
 function difficulty() {
   const small = S.ratings.violin; // 15 teclas: lo que tiene la mayoría de instrumentos
-  return `Dificultad en 15 teclas: ${small >= 95 ? "fácil" : small >= 80 ? "media" : "alta"}`;
+  return t("Dificultad en 15 teclas: {level}", { level: small >= 95 ? t("fácil") : small >= 80 ? t("media") : t("alta") });
 }
 
 // --- Banda ---
@@ -251,11 +251,11 @@ function drawBand() {
   $("band").hidden = S.mode !== "banda";
   $("members").replaceChildren(...S.band.map((m, n) => {
     const dot = el("i"); dot.style.background = m.instrument.color;
-    const what = n === S.leader ? "Melodía" : m.instrument.timbre === "cajon" ? "Ritmo" : "Fondo";
-    const b = el("button", { onclick: () => selectMember(n) }, dot, el("span", {}, m.instrument.name, el("small", { textContent: n === S.me ? `${what}, eres tú` : what })));
+    const what = n === S.leader ? t("Melodía") : m.instrument.timbre === "cajon" ? t("Ritmo") : t("Fondo");
+    const b = el("button", { onclick: () => selectMember(n) }, dot, el("span", {}, nameOf(m.instrument), el("small", { textContent: n === S.me ? t("{role}, eres tú", { role: what }) : what })));
     b.setAttribute("aria-pressed", n === S.me);
     return b;
-  }), el("button", { className: "plus", textContent: "Agregar músico", disabled: S.band.length > 5, onclick: () => {
+  }), el("button", { className: "plus", textContent: t("Agregar músico"), disabled: S.band.length > 5, onclick: () => {
     const i = S.instruments.find(x => !S.band.some(m => m.instrument === x)) || S.instruments[0];
     S.band.push({ instrument: i, layout: i.layouts[0] }); selectMember(S.band.length - 1);
   } }));
@@ -269,10 +269,10 @@ $("removeMember").onclick = () => {
   selectMember(Math.max(0, S.me - 1));
 };
 $("saveBand").onclick = async () => {
-  if (!S.song) return toast("Primero elige una canción.");
+  if (!S.song) return toast(t("Primero elige una canción."));
   const roles = Object.fromEntries(S.song.parts.map(p => [p.id, p.role]));
   const saved = await pywebview.api.save_band(S.path, roles, memberList(), S.leader);
-  if (saved) toast(`Listo: guardé ${saved.length} partes para tu banda.`);
+  if (saved) toast(t("Listo: guardé {n} partes para tu banda.", { n: saved.length }));
 };
 const nudge = async s => { $("offset").textContent = `${Math.round(await pywebview.api.game_nudge(s) * 1000)} ms`; };
 $("sooner").onclick = () => nudge(-.05);
@@ -280,11 +280,11 @@ $("later").onclick = () => nudge(.05);
 
 // --- Tarjeta ---
 $("share").onclick = async () => {
-  if (S.mode === "original") return toast("Elige «Mi arreglo» o «Banda» para crear la tarjeta.");
+  if (S.mode === "original") return toast(t("Elige «Mi arreglo» o «Banda» para crear la tarjeta."));
   const names = S.mode === "banda" ? S.band.map(m => m.instrument) : [S.instrument];
-  const note = S.mode === "banda" ? `Banda de ${names.length}` : S.instrument.timbre === "cajon" ? "Puro ritmo" : `${S.ratings[S.instrument.id]}% de parecido`;
+  const note = S.mode === "banda" ? t("Banda de {n}", { n: names.length }) : S.instrument.timbre === "cajon" ? t("Puro ritmo") : t("{n}% de parecido", { n: S.ratings[S.instrument.id] });
   const image = await drawCard({ title: S.song.title, names, note, events: player.events, length: player.length });
-  if (await pywebview.api.save_card(image, S.song.title)) toast("Tarjeta guardada.");
+  if (await pywebview.api.save_card(image, S.song.title)) toast(t("Tarjeta guardada."));
 };
 
 // --- Miniatura para usar dentro del juego ---
@@ -298,32 +298,49 @@ async function setMini(on) {
   $("nudge").hidden = S.mode !== "banda";
   if (on) { await loadGame(false); poll = setInterval(drawMini, 200); drawMini(); }
   const hotkeys = await pywebview.api.set_mini(on, S.mode === "banda");
-  if (on && !hotkeys) toast("Otro programa ya usa F8 o F9; usa los botones.");
+  if (on && !hotkeys) toast(t("Otro programa ya usa F8 o F9; usa los botones."));
   if (!on) drawRoll();
 }
 async function drawMini() {
   const { status, position, countdown } = await pywebview.api.game_state();
-  $("miniTitle").textContent = `${S.song.title}, ${S.instrument.name.toLowerCase()}`;
+  $("miniTitle").textContent = `${S.song.title}, ${nameOf(S.instrument).toLowerCase()}`;
   $("miniBar").style.width = `${position / S.song.length * 100}%`;
-  $("miniStatus").textContent = { detenido: `${clock(position)} / ${clock(S.song.length)}. F8 toca, F9 reinicia`,
-    esperando: countdown ? `La banda entra en ${Math.ceil(countdown)} s. Quédate en el juego` : "Vuelve al juego para empezar", tocando: `Tocando ${clock(position)} / ${clock(S.song.length)}. F8 pausa` }[status];
-  $("miniPlay").textContent = status === "detenido" ? (S.mode === "banda" ? "Entrar juntos" : "Tocar") : "Pausar";
+  const time = `${clock(position)} / ${clock(S.song.length)}`;
+  $("miniStatus").textContent = { detenido: t("{time}. F8 toca, F9 reinicia", { time }),
+    esperando: countdown ? t("La banda entra en {n} s. Quédate en el juego", { n: Math.ceil(countdown) }) : t("Vuelve al juego para empezar"), tocando: t("Tocando {time}. F8 pausa", { time }) }[status];
+  $("miniPlay").textContent = status === "detenido" ? (S.mode === "banda" ? t("Entrar juntos") : t("Tocar")) : t("Pausar");
 }
 async function step(by) {
   const songs = S.library.filter(s => !s.missing), i = songs.findIndex(s => s.path === S.path);
   if (songs.length) await openSong(songs[(i + by + songs.length) % songs.length].path);
 }
-$("toGame").onclick = () => S.mode === "original" ? toast("Elige «Mi arreglo» o «Banda» para tocar.") : S.result?.events.length ? setMini(true) : toast("Este arreglo no tiene notas para tocar.");
+$("toGame").onclick = () => S.mode === "original" ? toast(t("Elige «Mi arreglo» o «Banda» para tocar.")) : S.result?.events.length ? setMini(true) : toast(t("Este arreglo no tiene notas para tocar."));
 $("toFull").onclick = () => setMini(false);
 $("miniPlay").onclick = async () => { await pywebview.api.game_toggle(); drawMini(); };
 $("rewind").onclick = async () => { await pywebview.api.game_rewind(); drawMini(); };
 $("prev").onclick = () => step(-1);
 $("nextSong").onclick = () => step(1);
 
+// --- Idioma ---
+async function setLanguage(lang) {
+  LANG = lang;
+  S.library = await pywebview.api.set_language(lang);
+  translatePage();
+  $("lang").textContent = lang === "en" ? "Español" : "English";
+  $("lang").lang = lang === "en" ? "es" : "en";
+  if (S.song) { S.song.title = S.library.find(s => s.path === S.path)?.title || S.song.title; $("title").textContent = S.song.title; }
+  drawLibrary(); drawInstrument(); drawBand(); drawModes(); drawPlay();
+  if (S.result) { drawParts(); drawSummary(); }
+}
+$("lang").onclick = () => setLanguage(LANG === "en" ? "es" : "en");
+
 async function start() {
-  Object.assign(S, await pywebview.api.state());
+  const { language, ...state } = await pywebview.api.state();
+  Object.assign(S, state);
   const find = id => S.instruments.find(i => i.id === id);
   S.band = ["violin", "piano", "cajon"].map(find).map(instrument => ({ instrument, layout: instrument.layouts[0] }));
-  drawLibrary(); chooseInstrument(S.instruments[0]); frame();
+  drawLibrary(); chooseInstrument(S.instruments[0]);
+  await setLanguage(language || (navigator.language.startsWith("es") ? "es" : "en"));
+  frame();
 }
 window.pywebview?.api?.state ? start() : addEventListener("pywebviewready", start);

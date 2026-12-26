@@ -1,0 +1,116 @@
+// Melotopia. © 2026 bee-17. Todos los derechos reservados.
+// Idiomas: el texto en español es la clave. Para sumar otro idioma, agrega su lista y su botón.
+const EN = {
+  "Tus canciones": "Your songs",
+  "Agregar MIDI": "Add MIDI",
+  "Elige una canción": "Choose a song",
+  "Te mostraré cómo suena en cada instrumento.": "You'll hear how it sounds on each instrument.",
+  "Qué escuchar": "What to listen to",
+  "Crear tarjeta": "Create card",
+  "Tocar en el juego": "Play in game",
+  "Músicos de la banda": "Band members",
+  "Darle la melodía": "Give the melody",
+  "Quitar": "Remove",
+  "Guardar partes": "Save parts",
+  "Instrumento": "Instrument",
+  "Distribución de teclas": "Key layout",
+  "Reproducir": "Play",
+  "Pausar": "Pause",
+  "Posición en la canción": "Position in the song",
+  "Melodía": "Melody",
+  "Fondo": "Backing",
+  "Velocidad": "Speed",
+  "Quién toca qué": "Who plays what",
+  "Ajustes": "Settings",
+  "Notas de fondo": "Backing notes",
+  "Tono": "Key",
+  "Bajar un semitono": "Down one semitone",
+  "Subir un semitono": "Up one semitone",
+  "Automático": "Automatic",
+  "Ampliar": "Expand",
+  "Canción anterior": "Previous song",
+  "Canción siguiente": "Next song",
+  "Reiniciar": "Restart",
+  "Antes": "Earlier",
+  "Después": "Later",
+  "Melotopia, de bee-17": "Melotopia, by bee-17",
+  "No encuentro este archivo; quizá lo moviste.": "This file can't be found. It may have been moved.",
+  "Quitar de la lista": "Remove from the list",
+  "Quitar {song} de la lista": "Remove {song} from the list",
+  "no": "none",
+  "ritmo": "rhythm",
+  "Esta canción no trae notas para este instrumento": "This song has no notes for this instrument",
+  "Donde más se parece a la original": "Closest to the original",
+  "Parecido con la melodía original": "Similarity to the original melody",
+  "No pude abrir la canción: {error}": "The song couldn't be opened: {error}",
+  "Este archivo no tiene notas.": "This file has no notes.",
+  "Esa canción no está en tu lista.": "That song isn't in your list.",
+  "Original": "Original",
+  "Mi arreglo": "My arrangement",
+  "Banda": "Band",
+  "Tu parte": "Your part",
+  "La banda": "The band",
+  "{n} golpes, para el cajón": "{n} hits, for the cajon",
+  "{n} notas": "{n} notes",
+  "Silencio": "Mute",
+  "Ninguna": "None",
+  "Pocas": "Some",
+  "Más": "More",
+  "{n} semitonos": "{n} semitones",
+  "No queda una parte para este músico. Prueba con menos músicos.": "There's no part left for this player. Try a smaller band.",
+  "Llevas la melodía: se conserva el {n}%.": "You play the melody: {n}% is kept.",
+  "Acompañas con {n} notas.": "You play {n} backing notes.",
+  "{n} golpes de percusión en el cajón.": "{n} percussion hits on the cajon.",
+  "Esta canción no trae percusión para el cajón.": "This song has no percussion for the cajon.",
+  "Marca al menos una parte como melodía.": "Mark at least one part as melody.",
+  "La melodía entra completa": "The whole melody fits",
+  "Se conserva el {n}% de la melodía": "{n}% of the melody is kept",
+  "; {n}% cambia de octava.": "; {n}% moves to another octave.",
+  " En el piano puede sonar mejor.": " It may sound better on the piano.",
+  "Dificultad en 15 teclas: {level}": "Difficulty on 15 keys: {level}",
+  "fácil": "easy",
+  "media": "medium",
+  "alta": "hard",
+  "No pude leer: {files}": "Couldn't read: {files}",
+  "Ritmo": "Rhythm",
+  "{role}, eres tú": "{role}, this is you",
+  "Agregar músico": "Add player",
+  "Primero elige una canción.": "Choose a song first.",
+  "Listo: guardé {n} partes para tu banda.": "Saved {n} parts for your band.",
+  "Elige «Mi arreglo» o «Banda» para crear la tarjeta.": "Choose “My arrangement” or “Band” to create the card.",
+  "Banda de {n}": "Band of {n}",
+  "Puro ritmo": "Pure rhythm",
+  "{n}% de parecido": "{n}% match",
+  "Tarjeta guardada.": "Card saved.",
+  "Hecho con Melotopia": "Made with Melotopia",
+  "Creado por bee-17": "Created by bee-17",
+  "Otro programa ya usa F8 o F9; usa los botones.": "Another program already uses F8 or F9. Use the buttons instead.",
+  "{time}. F8 toca, F9 reinicia": "{time}. F8 plays, F9 restarts",
+  "La banda entra en {n} s. Quédate en el juego": "The band starts in {n} s. Stay in the game",
+  "Vuelve al juego para empezar": "Go back to the game to start",
+  "Tocando {time}. F8 pausa": "Playing {time}. F8 pauses",
+  "Entrar juntos": "Start together",
+  "Tocar": "Play",
+  "Elige «Mi arreglo» o «Banda» para tocar.": "Choose “My arrangement” or “Band” to play.",
+  "Este arreglo no tiene notas para tocar.": "This arrangement has no notes to play.",
+};
+// Nombres que la app inventa cuando el MIDI no trae los suyos.
+const EN_PARTS = { "Campanas": "Bells", "Órgano": "Organ", "Guitarra": "Guitar", "Bajo": "Bass", "Cuerdas": "Strings", "Coro": "Choir",
+  "Metales": "Brass", "Vientos": "Reeds", "Flauta": "Flute", "Sintetizador": "Synth", "Ambiente": "Pad", "Efectos": "Effects",
+  "Étnico": "World", "Percusión": "Percussion", "Melodia": "Melody", "Melodía": "Melody", "Acompañamiento": "Backing", "Cascabeles": "Sleigh bells" };
+
+let LANG = "es";
+const t = (text, values = {}) => ((LANG === "en" && EN[text]) || text).replace(/\{(\w+)\}/g, (_, k) => values[k]);
+const nameOf = thing => (LANG === "en" && thing.name_en) || thing.name;
+const partName = name => LANG === "en" ? name.replace(/^([^\d\s]+)( \d+)?$/, (all, family, n = "") => EN_PARTS[family] ? EN_PARTS[family] + n : all) : name;
+
+const fixedTexts = [];
+function translatePage() {
+  if (!fixedTexts.length) {
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) if (EN[n.data.trim()]) { const key = n.data.trim(), raw = n.data; fixedTexts.push(() => { n.data = raw.replace(key, t(key)); }); }
+    for (const n of document.querySelectorAll("[aria-label]")) { const key = n.getAttribute("aria-label"); fixedTexts.push(() => n.setAttribute("aria-label", t(key))); }
+  }
+  document.documentElement.lang = LANG;
+  fixedTexts.forEach(change => change());
+}

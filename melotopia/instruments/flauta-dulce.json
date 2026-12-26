@@ -1,6 +1,7 @@
 {
   "id": "flauta-dulce",
   "name": "Flauta dulce",
+  "name_en": "Recorder",
   "order": 2,
   "layouts": [
     "15x2",

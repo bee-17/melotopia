@@ -1,6 +1,7 @@
 {
   "id": "violin",
   "name": "Violín",
+  "name_en": "Violin",
   "order": 1,
   "layouts": [
     "15x2",

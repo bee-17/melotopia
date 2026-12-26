@@ -1,6 +1,7 @@
 {
   "id": "flauta-china",
   "name": "Flauta china",
+  "name_en": "Chinese flute",
   "order": 3,
   "layouts": [
     "15x2",

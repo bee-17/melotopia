@@ -1,6 +1,7 @@
 {
   "id": "tambor-lengua",
   "name": "Tambor de lengua",
+  "name_en": "Tongue drum",
   "order": 6,
   "layouts": [
     "15x2",

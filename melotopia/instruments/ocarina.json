@@ -1,6 +1,7 @@
 {
   "id": "ocarina",
   "name": "Ocarina",
+  "name_en": "Ocarina",
   "order": 4,
   "layouts": [
     "15x2",

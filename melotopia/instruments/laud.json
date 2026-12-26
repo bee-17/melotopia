@@ -1,6 +1,7 @@
 {
   "id": "laud",
   "name": "Laúd",
+  "name_en": "Lute",
   "order": 5,
   "layouts": [
     "15x2",

@@ -14,6 +14,7 @@ from .keysender import keep_on_top
 from .song import load_song
 
 BUNDLED = Path(__file__).parents[1] / "songs"
+TITLES_EN = {"Noche de paz": "Silent Night"}  # las demás incluidas ya tienen título en inglés
 INCLUDED = "incluida:"  # las canciones de la app se guardan por nombre: en el .exe su carpeta cambia
 
 
@@ -38,6 +39,11 @@ class Api:
         self._game = GamePlayer()
         self._hotkeys = Hotkeys({1: self._game.toggle, 2: self._game.rewind})
         self._size = None
+        self._settings = self._file.with_name("settings.json")
+        try:
+            self._language = json.loads(self._settings.read_text(encoding="utf-8"))["language"]
+        except (OSError, ValueError, KeyError, TypeError):
+            self._language = None  # primera vez: la interfaz usa el idioma de Windows
         try:
             saved = json.loads(self._file.read_text(encoding="utf-8"))
             self._paths = [p if p.startswith(INCLUDED) else stored_path(p) for p in saved]
@@ -55,11 +61,23 @@ class Api:
             self._cache[path] = load_song(real_path(path))
         return self._cache[path]
 
+    def _title(self, path):
+        title = real_path(path).stem.replace("_", " ")
+        return TITLES_EN.get(title, title) if self._language == "en" and path.startswith(INCLUDED) else title
+
     def _library(self):
-        return [{"path": p, "title": real_path(p).stem.replace("_", " "), "missing": not real_path(p).exists()} for p in self._paths]
+        return [{"path": p, "title": self._title(p), "missing": not real_path(p).exists()} for p in self._paths]
 
     def state(self):
-        return {"library": self._library(), "instruments": list(self._instruments.values())}
+        return {"library": self._library(), "instruments": list(self._instruments.values()),
+                "language": self._language}
+
+    def set_language(self, language):
+        """Guarda el idioma elegido y devuelve la lista con sus títulos."""
+        self._language = "en" if language == "en" else "es"
+        self._settings.parent.mkdir(parents=True, exist_ok=True)
+        self._settings.write_text(json.dumps({"language": self._language}), encoding="utf-8")
+        return self._library()
 
     def _add(self, paths):
         errors = []
@@ -78,7 +96,7 @@ class Api:
     def add_files(self):
         import webview
         chosen = self._window.create_file_dialog(webview.OPEN_DIALOG, allow_multiple=True,
-                                                 file_types=("Canciones MIDI (*.mid;*.midi)",))
+                                                 file_types=("MIDI (*.mid;*.midi)",))
         return self._add(chosen or [])
 
     def remove(self, path):
@@ -129,7 +147,7 @@ class Api:
             return {"error": str(error)}
         roles = suggest_roles(song)
         return {
-            "title": song.title, "length": song.length,
+            "title": self._title(path), "length": song.length,
             "parts": [{"id": p.id, "name": p.name, "drum": p.is_drum, "count": len(p.notes), "role": roles[p.id]}
                       for p in song.parts],
             "original": sorted(([round(n.start, 3), round(n.duration, 3), n.pitch]
@@ -161,11 +179,12 @@ class Api:
         return self._save_band(folder[0], path, roles, members, leader)
 
     def _save_band(self, folder, path, roles, members, leader):
-        title = re.sub(r'[<>:"/\\|?*]', "", self._song(path).title)
+        title = re.sub(r'[<>:"/\\|?*]', "", self._title(path))
         saved = []
         for i, (member, part) in enumerate(zip(members, self.band(path, roles, members, leader)["members"]), 1):
             if part["events"]:
-                name = self._instruments[member[0]]["name"]
+                instrument = self._instruments[member[0]]
+                name = instrument["name_en" if self._language == "en" else "name"]
                 saved.append(save_part(part["events"], name, Path(folder) / f"{title} - {i} {name}.mid").name)
         return saved
 
@@ -173,7 +192,7 @@ class Api:
         import webview
         name = re.sub(r'[<>:"/\\|?*]', "", title) + " - Melotopia.png"
         chosen = self._window.create_file_dialog(webview.SAVE_DIALOG, save_filename=name,
-                                                 file_types=("Imagen PNG (*.png)",))
+                                                 file_types=("PNG (*.png)",))
         if not chosen:
             return False
         Path(chosen if isinstance(chosen, str) else chosen[0]).write_bytes(base64.b64decode(data_url.split(",", 1)[1]))

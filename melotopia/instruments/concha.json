@@ -1,6 +1,7 @@
 {
   "id": "concha",
   "name": "Concha",
+  "name_en": "Conch",
   "order": 7,
   "layouts": [
     "8"

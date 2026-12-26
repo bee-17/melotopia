@@ -23,7 +23,8 @@ async function drawCard({ title, names, note, events, length }) {
 
   let x = 80, y = 90 + Math.min(lines.length, 3) * (size + 18) + 36;
   font(34);
-  for (const { name, color, ink } of names) {
+  for (const instrument of names) {
+    const { color, ink } = instrument, name = nameOf(instrument);
     const w = g.measureText(name).width + 52;
     if (x + w > 1000) { x = 80; y += 78; }
     box(x, y, w, 62, 31, color);
@@ -53,7 +54,7 @@ async function drawCard({ title, names, note, events, length }) {
   g.restore();
 
   g.fillStyle = "#ffd978"; font(56); g.fillText(note, 80, 1110);
-  g.fillStyle = "#fffaf2"; font(40, 600); g.fillText("Hecho con Melotopia", 80, 1200);
-  font(32, 600); g.fillStyle = "#d9c9f2"; g.fillText("Creado por bee-17", 80, 1258);
+  g.fillStyle = "#fffaf2"; font(40, 600); g.fillText(t("Hecho con Melotopia"), 80, 1200);
+  font(32, 600); g.fillStyle = "#d9c9f2"; g.fillText(t("Creado por bee-17"), 80, 1258);
   return canvas.toDataURL("image/png");
 }

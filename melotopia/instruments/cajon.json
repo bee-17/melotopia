@@ -1,6 +1,7 @@
 {
   "id": "cajon",
   "name": "Cajón",
+  "name_en": "Cajon",
   "order": 8,
   "layouts": [
     "pads8"
