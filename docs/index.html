@@ -16,7 +16,7 @@
 <body>
 <header class="top">
   <a class="logo" href="#inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20 10 6l10 7h8l10-7 2 14v10a16 13 0 0 1-32 0z" fill="#fffaf0"/><circle cx="17" cy="26" r="2.4"/><circle cx="31" cy="26" r="2.4"/><path d="M20 32q2 3 4 0 2 3 4 0" fill="none" stroke="#4b3a63" stroke-width="2" stroke-linecap="round"/></svg>Melotopia</a>
-  <nav><a href="#instalar">Instalar</a><a href="https://github.com/bee-17/melotopia">Ver el código</a></nav>
+  <nav><a href="#funciones">Qué hace</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
 </header>
 
 <main id="inicio">
@@ -43,27 +43,44 @@
     <p id="hint" aria-live="polite"></p>
   </section>
 
-  <section class="feature">
-    <div><h2>Arma una banda</h2><p>Reparte la canción entre 2 y 6 músicos. Cada quien toca su parte, todos en el mismo tono, y entran juntos con el reloj de la PC.</p></div>
-    <img src="banda.png" alt="Modo banda con violín, piano y cajón" loading="lazy" width="1532" height="1028">
-  </section>
-  <section class="feature pair">
-    <figure><img src="miniatura.png" alt="Miniatura de Melotopia con el botón Tocar" loading="lazy"><figcaption><h2>Tenla a mano mientras juegas</h2><p>Se hace pequeña y queda encima del juego. F8 toca o pausa.</p></figcaption></figure>
-    <figure><img src="tarjeta.png" alt="Tarjeta de Joy to the World hecha con Melotopia" loading="lazy" class="card"><figcaption><h2>Comparte tu arreglo</h2><p>Guarda una tarjeta con tu canción dibujada.</p></figcaption></figure>
+  <section id="funciones" class="features">
+    <h2>Qué puedes hacer</h2>
+    <article class="wide"><div><h3>Arma una banda</h3><p>Reparte la canción entre 2 y 6 músicos. Cada quien toca su parte, todos en el mismo tono, y entran juntos con el reloj de la PC.</p></div><img src="banda.png" alt="Modo banda con violín, piano y cajón" loading="lazy" width="1532" height="1028"></article>
+    <article><img src="miniatura.png" alt="Miniatura de Melotopia con el botón Tocar" loading="lazy"><h3>Tenla a mano mientras juegas</h3><p>Se hace pequeña y queda encima del juego. F8 toca o pausa.</p></article>
+    <article><img src="tarjeta.png" alt="Tarjeta de Joy to the World hecha con Melotopia" loading="lazy"><h3>Comparte tu arreglo</h3><p>Guarda una imagen con tu canción dibujada.</p></article>
   </section>
 
   <section id="instalar" class="install">
     <h2>Instalar es abrir un archivo</h2>
     <ol>
-      <li><strong>Descarga Melotopia.exe.</strong> No necesitas Python ni nada más.</li>
-      <li><strong>Ábrelo con doble clic.</strong> Si Windows dice que protegió tu PC, pulsa «Más información» y luego «Ejecutar de todas formas». Sale porque la app no tiene una firma digital pagada.</li>
-      <li><strong>Pulsa «Agregar MIDI»</strong> y elige tu canción, o empieza con los villancicos incluidos.</li>
+      <li><h3>Descarga</h3><p>Pulsa el botón amarillo. Si tu navegador muestra un aviso, mira la guía de abajo.</p></li>
+      <li><h3>Abre</h3><p>Haz doble clic en Melotopia. Si Windows dice que protegió tu PC, pulsa <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>.</p></li>
+      <li><h3>Elige una canción</h3><p>Empieza con un villancico o pulsa <strong>Agregar MIDI</strong> para usar la tuya.</p></li>
+      <li><h3>Toca</h3><p>Escoge tu instrumento, pulsa <strong>Tocar en el juego</strong>, vuelve a Heartopia y presiona <strong>F8</strong>.</p></li>
     </ol>
+    <div class="browsers">
+      <h3>Si el navegador detiene la descarga</h3>
+      <dl>
+        <div><dt>Chrome</dt><dd>Abre las descargas con <strong>Ctrl + J</strong>, busca Melotopia.exe y elige <strong>Conservar</strong> o <strong>Descargar de todos modos</strong>. Puede estar dentro de los tres puntos.</dd></div>
+        <div><dt>Edge</dt><dd>Abre las descargas con <strong>Ctrl + J</strong>, pulsa los tres puntos junto a Melotopia.exe y elige <strong>Conservar</strong>. Si vuelve a preguntar, pulsa <strong>Mostrar más</strong> y <strong>Conservar de todos modos</strong>.</dd></div>
+      </dl>
+    </div>
     <a class="download" href="https://github.com/bee-17/melotopia/releases/latest/download/Melotopia.exe">Descargar para Windows</a>
-    <p class="notice"><strong>Antes de tocar en el juego:</strong> automatizar teclas puede ir contra las reglas de Heartopia y costarte la cuenta. Escuchar y arreglar canciones en la app no interactúa con el juego.</p>
+  </section>
+
+  <section id="preguntas" class="questions">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      <details><summary>¿Por qué aparecen avisos al descargar y abrir?</summary><p>La app es nueva y no tiene una firma digital pagada, así que Windows todavía no la reconoce. Descárgala solo desde esta página.</p></details>
+      <details><summary>¿Me pueden banear por usarla?</summary><p>Es posible. Automatizar teclas puede ir contra las reglas de Heartopia y costarte la cuenta. Escuchar y arreglar canciones en la app no interactúa con el juego.</p></details>
+      <details><summary>Presiono F8 y no toca, ¿qué hago?</summary><p>Abre el instrumento en Heartopia, haz clic en la ventana del juego y presiona F8 otra vez. Revisa que en Melotopia esté elegido el mismo instrumento. La app solo toca cuando el juego está al frente.</p></details>
+      <details><summary>¿Qué es un archivo MIDI?</summary><p>Es una canción guardada como notas, no como sonido. Termina en .mid o .midi. Por eso Melotopia puede repartir las notas entre las teclas; un MP3 no sirve.</p></details>
+      <details><summary>¿Funciona en celular o Mac?</summary><p>No, la app es solo para Windows 10 y 11. La demo de esta página sí funciona en cualquier navegador.</p></details>
+      <details><summary>¿Cómo la quito?</summary><p>Cierra Melotopia y borra el archivo que descargaste. Para borrar también tu lista de canciones, elimina la carpeta Melotopia que está en %APPDATA%.</p></details>
+    </div>
   </section>
 </main>
-<footer><p>Melotopia, por <a href="https://github.com/bee-17">bee-17</a>. © 2026, todos los derechos reservados.</p><p>Proyecto de fans, sin relación con los creadores de Heartopia.</p></footer>
+<footer><p>Melotopia, por bee-17. © 2026, todos los derechos reservados.</p><p>Proyecto de fans, sin relación con los creadores de Heartopia.</p></footer>
 <script src="player.js"></script>
 <script src="demo.js"></script>
 <script src="page.js"></script>
