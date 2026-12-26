@@ -4,6 +4,7 @@ import base64
 import json
 import os
 import re
+import webbrowser
 from pathlib import Path
 
 from .arranger import arrange, similarity, suggest_roles
@@ -15,6 +16,7 @@ from .song import load_song
 
 BUNDLED = Path(__file__).parents[1] / "songs"
 TITLES_EN = {"Noche de paz": "Silent Night"}  # las demás incluidas ya tienen título en inglés
+HELP_FORM = "https://forms.gle/ws8mGVj6bJdcxaKa9"
 INCLUDED = "incluida:"  # las canciones de la app se guardan por nombre: en el .exe su carpeta cambia
 
 
@@ -118,6 +120,10 @@ class Api:
         keep_on_top(window.native.Handle.ToInt64(), False)
         window.resize(*(self._size or (1240, 860)))
         return True
+
+    def open_help(self):
+        """Abre el formulario de ayuda en el navegador."""
+        webbrowser.open(HELP_FORM)
 
     def close(self):
         self._game.pause()

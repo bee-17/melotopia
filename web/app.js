@@ -333,6 +333,7 @@ async function setLanguage(lang) {
   drawLibrary(); drawInstrument(); drawBand(); drawModes(); drawPlay();
   if (S.result) { drawParts(); drawSummary(); }
 }
+$("help").onclick = () => pywebview.api.open_help();
 $("lang").onclick = () => setLanguage(LANG === "en" ? "es" : "en");
 
 async function start() {

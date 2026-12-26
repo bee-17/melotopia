@@ -2,6 +2,7 @@
 // Idiomas: el texto en español es la clave. Para sumar otro idioma, agrega su lista y su botón.
 const EN = {
   "Tus canciones": "Your songs",
+  "Ayuda": "Help",
   "Agregar MIDI": "Add MIDI",
   "Elige una canción": "Choose a song",
   "Te mostraré cómo suena en cada instrumento.": "You'll hear how it sounds on each instrument.",

@@ -111,3 +111,7 @@ Es un proyecto de fans, sin relación con los creadores de Heartopia. Automatiza
 
 - Villancicos de dominio público, transcritos para este proyecto.
 - Tipografía [Quicksand](https://fonts.google.com/specimen/Quicksand), con licencia SIL OFL.
+
+## Ayuda e ideas
+
+¿Algo falló o quieres proponer algo? [Escríbeme por este formulario](https://forms.gle/ws8mGVj6bJdcxaKa9).
