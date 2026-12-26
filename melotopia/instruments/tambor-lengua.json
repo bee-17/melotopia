@@ -1,0 +1,13 @@
+{
+  "id": "tambor-lengua",
+  "name": "Tambor de lengua",
+  "order": 6,
+  "layouts": [
+    "15x2",
+    "15x3"
+  ],
+  "timbre": "lengua",
+  "density": 1,
+  "color": "#1fa7a4",
+  "ink": "#f3fffb"
+}

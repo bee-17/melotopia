@@ -1,0 +1,14 @@
+{
+  "id": "piano",
+  "name": "Piano",
+  "order": 0,
+  "layouts": [
+    "piano37",
+    "15x2",
+    "15x3"
+  ],
+  "timbre": "piano",
+  "density": 2,
+  "color": "#f7f3ea",
+  "ink": "#4b4154"
+}

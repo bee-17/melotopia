@@ -1,0 +1,12 @@
+{
+  "id": "concha",
+  "name": "Concha",
+  "order": 7,
+  "layouts": [
+    "8"
+  ],
+  "timbre": "concha",
+  "density": 0,
+  "color": "#b5733b",
+  "ink": "#fff0d8"
+}

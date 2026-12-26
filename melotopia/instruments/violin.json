@@ -1,0 +1,13 @@
+{
+  "id": "violin",
+  "name": "Violín",
+  "order": 1,
+  "layouts": [
+    "15x2",
+    "15x3"
+  ],
+  "timbre": "violin",
+  "density": 0,
+  "color": "#8a4524",
+  "ink": "#ffe3c9"
+}

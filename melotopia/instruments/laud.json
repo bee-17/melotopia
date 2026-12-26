@@ -1,0 +1,13 @@
+{
+  "id": "laud",
+  "name": "Laúd",
+  "order": 5,
+  "layouts": [
+    "15x2",
+    "15x3"
+  ],
+  "timbre": "laud",
+  "density": 1,
+  "color": "#ecc583",
+  "ink": "#6d431c"
+}

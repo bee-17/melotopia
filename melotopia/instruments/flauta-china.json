@@ -1,0 +1,13 @@
+{
+  "id": "flauta-china",
+  "name": "Flauta china",
+  "order": 3,
+  "layouts": [
+    "15x2",
+    "15x3"
+  ],
+  "timbre": "xiao",
+  "density": 0,
+  "color": "#8d713a",
+  "ink": "#fff3cf"
+}

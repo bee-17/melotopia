@@ -1,0 +1,13 @@
+{
+  "id": "flauta-dulce",
+  "name": "Flauta dulce",
+  "order": 2,
+  "layouts": [
+    "15x2",
+    "15x3"
+  ],
+  "timbre": "flauta",
+  "density": 0,
+  "color": "#b87434",
+  "ink": "#fff3dc"
+}

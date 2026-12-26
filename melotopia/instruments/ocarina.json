@@ -1,0 +1,13 @@
+{
+  "id": "ocarina",
+  "name": "Ocarina",
+  "order": 4,
+  "layouts": [
+    "15x2",
+    "15x3"
+  ],
+  "timbre": "ocarina",
+  "density": 0,
+  "color": "#874c2d",
+  "ink": "#ffe9d2"
+}
